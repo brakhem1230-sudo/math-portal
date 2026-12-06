@@ -25,3 +25,6 @@ function burst(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
     s.style.setProperty('--dx',(Math.random()*240-120)+'px');s.style.setProperty('--dy',(Math.random()*-160-20)+'px');
     document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),950)}}
 var RV='<span class="badge rv">[Needs teacher review]</span>';
+/* Progress tracking: sends small events to the teacher's Google Sheet. Does nothing if data/config.js has no URL. */
+function track(type,topic,data){try{var u=window.MP_CONFIG&&MP_CONFIG.url,n=store.get('mp_name');if(!u||!n)return;
+ fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'log',name:n,grade:store.get('mp_grade'),type:type,topic:topic||'',data:data||{}})}).catch(function(){})}catch(e){}}

@@ -13,7 +13,7 @@ function ok(x,v){if(v===''||v==null)return false;
  case'fn':return!!x.a(String(v).trim())}return false}
 function read(){var o={};items.forEach(function(x){var v='';if(x.k==='mc'){var c=r.querySelector('input[name=q'+x.i+']:checked');v=c?c.value:''}else{var e=r.querySelector('#q'+x.i);v=e?e.value:''}if(v!=='')o[x.i]=v});return o}
 function intro(){r.innerHTML='<div class="card" style="background:#c9f0ff"><h1>📋 '+A.title+'</h1><p><b>'+A.cls+' · Numeracy</b></p><ul><li>Time: <b>'+A.min+' minutes</b>. The clock starts when you press Start.</li><li>Total: <b>'+A.sections.reduce(function(a,s){return a+secMax(s)},0)+' marks</b>. Answers only. No space for working.</li><li>Your answers save as you go. You can submit once.</li><li>When time ends, your answers are sent in automatically.</li><li>You will see your score. Correct answers are not shown.</li></ul><p><button class="btn p" id="go" type="button">Start 🚀</button></p></div>';
- r.querySelector('#go').onclick=function(){start=Date.now();store.set(K+'_s',String(start));exam()}}
+ r.querySelector('#go').onclick=function(){start=Date.now();store.set(K+'_s',String(start));track('assign_start',A.id,{});exam()}}
 function exam(){var h='<h1>📋 '+A.title+'</h1><p>Name: <b>'+esc(NAME)+'</b></p>';
  A.sections.forEach(function(s){h+='<section class="card"><h2>'+s.t+' ('+secMax(s)+' marks)</h2><p>'+s.p+'</p>';var last='',n=0;
   s.items.forEach(function(x){n++;if(x.g&&x.g!==last){h+='<h3>'+F(x.g)+'</h3>';last=x.g}var q=(s.num?'<b>'+n+'.</b> ':'')+F(x.q);
@@ -38,7 +38,7 @@ function tick(){var tl=document.getElementById('tl');if(!tl){clearInterval(iv);r
 function submit(auto){clearInterval(iv);if(document.getElementById('tl'))ans=read();store.set(K+'_a',JSON.stringify(ans));
  var sc=A.sections.map(function(s){return s.items.reduce(function(a,x){return a+(ok(x,ans[x.i])?x.m:0)},0)});
  res={n:NAME,g:G,s:sc,t:sc.reduce(function(a,b){return a+b},0),max:A.sections.reduce(function(a,s){return a+secMax(s)},0),at:new Date().toLocaleString(),used:Math.min(A.min,Math.round((Date.now()-start)/60000)),auto:auto};
- store.set(K+'_r',JSON.stringify(res));show()}
+ store.set(K+'_r',JSON.stringify(res));track('assign',A.id,{s:res.s,t:res.t,max:res.max,used:res.used,auto:auto});show()}
 function show(){var pc=Math.round(res.t/res.max*100);
  r.innerHTML='<div class="card" style="background:#d9f6a0"><h1>'+(res.auto?'⏰ Time is up!':'🎉 Submitted!')+'</h1>'+(res.auto?'<p>Your answers were sent in automatically.</p>':'')+'<p><b>'+esc(res.n)+'</b> · Grade '+res.g+' · '+A.title+'</p><p style="font-size:2.4rem;font-weight:800;margin:6px 0">'+res.t+' / '+res.max+' <span class="badge">'+pc+'%</span></p>'+
  A.sections.map(function(s,i){return'<p style="margin:2px 0">'+s.t.split(' · ')[0]+': <b>'+res.s[i]+' / '+secMax(s)+'</b></p>'}).join('')+

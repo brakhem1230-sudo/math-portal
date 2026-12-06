@@ -8,11 +8,11 @@
 <section id="back" class="card" hidden><h2 id="wb"></h2><p>Ready to pick up where you left off?</p>
 <a class="btn g" href="portal.html">Continue</a> <button class="btn w" id="reset" type="button">Not you?</button></section>
 <form id="f" class="card" novalidate>
-<label for="n">Full name</label><input id="n" autocomplete="name" required maxlength="60">
+<label for="n">Full name (first name and surname)</label><input id="n" autocomplete="name" required maxlength="60">
 <label for="c">Class</label><select id="c" required><option value="">Choose your class…</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option></select>
 <p id="err" role="alert" style="color:#b3261e;font-weight:800;margin:10px 0 0"></p>
 <p><button class="btn p" type="submit">Let's go! 🚀</button></p>
-<p style="font-size:.85rem;margin:0">We only keep your name and class on this device. No account needed.</p></form>
+<p style="font-size:.85rem;margin:0">Your name, class and progress are shared with your teacher. No account needed.</p></form>
 </main>
 <script src="js/core.js"></script>
 <script>
@@ -22,6 +22,7 @@ show();
 document.getElementById('reset').onclick=function(){store.del('mp_name');store.del('mp_grade');show();document.getElementById('n').focus()};
 f.onsubmit=function(e){e.preventDefault();var v=document.getElementById('n').value.trim(),c=document.getElementById('c').value;
 if(!v){document.getElementById('err').textContent='Please type your name.';document.getElementById('n').focus();return}
+if(v.split(/\s+/).length<2||v.length<5){document.getElementById('err').textContent='Please type your full name: first name and surname.';document.getElementById('n').focus();return}
 if(!c){document.getElementById('err').textContent='Please choose your class.';document.getElementById('c').focus();return}
 store.set('mp_name',v);store.set('mp_grade',c);location.href='portal.html'}})();
 </script></body></html>

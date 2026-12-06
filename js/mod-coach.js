@@ -4,7 +4,7 @@ r.innerHTML='<div class="card"><p>Tell me where you are stuck. I will guide you 
 var out=r.querySelector('#out'),tx=r.querySelector('#tx');
 function hits(tp,s){return(tp.coach.k||[]).filter(function(k){return s.indexOf(k)>-1}).length}
 function ladder(){var n=0;out.innerHTML='<div class="card"><h2>Your hint ladder</h2><div id="hl"></div><p><button class="btn y" id="mh" type="button">Give me another hint</button></p></div>';
- var b=out.querySelector('#mh');b.onclick=function(){out.querySelector('#hl').insertAdjacentHTML('beforeend','<div class="hint"><b>'+H[n]+'</b><br>'+F(t.coach.h[n])+'</div>');n++;
+ var b=out.querySelector('#mh');b.onclick=function(){out.querySelector('#hl').insertAdjacentHTML('beforeend','<div class="hint"><b>'+H[n]+'</b><br>'+F(t.coach.h[n])+'</div>');n++;track('coach',t.id,{n:n});
   if(n>=4){b.outerHTML='<p><b>Now it is your turn!</b> Try the next step yourself. If you are still stuck, show your work to your teacher.</p>'}};b.click()}
 r.querySelector('#go').onclick=function(){var s=tx.value.trim().toLowerCase();
  if(!s){out.innerHTML='<div class="hint">Type a sentence about where you are stuck, then press Coach me.</div>';tx.focus();return}

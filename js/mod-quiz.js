@@ -1,7 +1,7 @@
 MODS.quiz={name:'MCQ Quizzes',em:'📝',color:'#ffc2da',desc:'3 levels, from quick practice to real-life problems.',
 run:function(r,t){var LV={1:'Level 1 · Fluency',2:'Level 2 · Application',3:'Level 3 · Real-world'},qs=t.quiz.slice().sort(function(a,b){return a.l-b.l}),i=0,sc=0,mis=[];
 function show(){
- if(i>=qs.length){var cnt={};mis.forEach(function(m){cnt[m]=(cnt[m]||0)+1});var ks=Object.keys(cnt);
+ if(i>=qs.length){track('quiz',t.id,{s:sc,n:qs.length,mis:mis});var cnt={};mis.forEach(function(m){cnt[m]=(cnt[m]||0)+1});var ks=Object.keys(cnt);
   r.innerHTML='<div class="card"><h2>Score: '+sc+' / '+qs.length+(sc>=qs.length*.8?' 🌟':' 💪')+'</h2>'+(ks.length?'<p><b>Ideas to watch:</b></p><ul>'+ks.map(function(k){return '<li>'+F(k)+(cnt[k]>1?' (×'+cnt[k]+')':'')+'</li>'}).join('')+'</ul>':'<p>No slip-ups this time. Great focus!</p>')+'<p class="chips"><button class="btn y" id="rt" type="button">Try again</button><a class="btn p" href="#/m/hub/'+t.id+'">📚 Review lesson</a><a class="btn w" href="#/snap">📊 My Snapshot</a></p></div>';
   r.querySelector('#rt').onclick=function(){i=0;sc=0;mis=[];show()};return}
  var q=qs[i],o=shuffle([{x:q.c,ok:1}].concat(q.w.map(function(w){return{x:w[0],m:w[1],y:w[2]}})));

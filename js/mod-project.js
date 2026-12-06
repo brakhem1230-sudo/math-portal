@@ -8,4 +8,4 @@ r.innerHTML='<div class="card"><h2>'+F(p.t)+'</h2><p>'+F(p.d)+'</p><p class="hin
 '<div class="card"><h2>🧪 Practice problems</h2>'+p.sp.map(function(s,i){return '<div class="ex"><b>Practice '+(i+1)+':</b> '+F(s[0])+'<details><summary>Show worked solution</summary><p>'+F(s[1])+'</p></details></div>'}).join('')+'</div>'+
 '<div class="card"><h2>🪞 Self-assessment</h2>'+SA.map(function(s){return '<label class="chk"><input type="checkbox"><span>'+F(s)+'</span></label>'}).join('')+'</div>';
 function upd(){var n=r.querySelectorAll('#ms input:checked').length;r.querySelector('#pb').style.width=(n/p.ms.length*100)+'%'}upd();
-r.querySelector('#ms').onchange=function(){var a=[];[].forEach.call(r.querySelectorAll('#ms input'),function(c,i){if(c.checked)a.push(i)});store.set(key,JSON.stringify(a));upd()}}};
+r.querySelector('#ms').onchange=function(){var a=[];[].forEach.call(r.querySelectorAll('#ms input'),function(c,i){if(c.checked)a.push(i)});store.set(key,JSON.stringify(a));track('ms',t.id,{done:a.length,total:p.ms.length});upd()}}};

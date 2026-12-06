@@ -3,7 +3,7 @@
 var NAME=store.get('mp_name'),G=parseInt(store.get('mp_grade'),10);
 if(!NAME||!G){location.replace('index.html');return}
 var topics=MATH_DATA[G]||[],app=document.getElementById('app');
-document.getElementById('who').textContent=NAME+' · Grade '+G;
+document.getElementById('who').textContent=NAME+' · Grade '+G;track('visit','',{});
 var ORDER=['hub','cards','quiz','project','coach','spot'];
 function home(){
   app.innerHTML='<div class="hero"><span class="big" aria-hidden="true">👋</span><div><h1>Hi, '+esc(NAME)+'!</h1><p style="margin:0">Grade '+G+' · pick a tile to start.</p></div></div>'+
@@ -19,7 +19,7 @@ function topicPage(k,id){var m=MODS[k],t=topics.filter(function(x){return x.id==
   if(!t){picker(k);return}
   var rv=t.rv||(k==='project'&&t.project&&t.project.rv);
   app.innerHTML='<p><a class="btn w sm" href="#/m/'+k+'">← Other topics</a></p><div class="card" style="background:'+m.color+'"><h1 style="margin:0"><span aria-hidden="true">'+m.em+'</span> '+F(t.title)+'</h1>'+(rv?' '+RV:'')+'</div><div id="mod"></div>';
-  m.run(document.getElementById('mod'),t,topics);
+  track('open',t.id,{m:k});m.run(document.getElementById('mod'),t,topics);
 }
 function route(){
   var p=location.hash.replace(/^#\/?/,'').split('/');
