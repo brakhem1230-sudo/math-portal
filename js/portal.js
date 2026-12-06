@@ -8,7 +8,7 @@ var ORDER=['hub','cards','quiz','project','coach','spot'];
 function home(){
   app.innerHTML='<div class="hero"><span class="big" aria-hidden="true">👋</span><div><h1>Hi, '+esc(NAME)+'!</h1><p style="margin:0">Grade '+G+' · pick a tile to start.</p></div></div>'+
   '<p><button class="btn w sm" id="nu" type="button">Not you?</button></p><div class="grid">'+
-  ORDER.map(function(k){var m=MODS[k];return '<a class="tile" style="--c:'+m.color+'" href="#/m/'+k+'"><span class="em" aria-hidden="true">'+m.em+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p></a>'}).join('')+'</div>';
+  ORDER.map(function(k){var m=MODS[k];return '<a class="tile" style="--c:'+m.color+'" href="#/m/'+k+'"><span class="em" aria-hidden="true">'+m.em+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p></a>'}).join('')+((window.ASSIGN&&ASSIGN[G])?'<a class="tile" style="--c:'+MODS.assign.color+'" href="#/assign"><span class="em" aria-hidden="true">'+MODS.assign.em+'</span><h3>'+ASSIGN[G].title+'</h3><p>'+ASSIGN[G].min+' minutes · answers only</p></a>':'')+'</div>';
   document.getElementById('nu').onclick=function(){store.del('mp_name');store.del('mp_grade');location.href='index.html'};
 }
 function picker(k){var m=MODS[k];
@@ -24,6 +24,7 @@ function topicPage(k,id){var m=MODS[k],t=topics.filter(function(x){return x.id==
 function route(){
   var p=location.hash.replace(/^#\/?/,'').split('/');
   if(p[0]==='m'&&MODS[p[1]]){p[2]?topicPage(p[1],p[2]):picker(p[1])}
+  else if(p[0]==='assign'&&window.ASSIGN&&ASSIGN[G]){MODS.assign.run(app,G)}
   else if(p[0]==='snap'){MODS.snap.run(app,topics,G)}
   else home();
   window.scrollTo(0,0);app.focus({preventScroll:true});

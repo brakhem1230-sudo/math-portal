@@ -31,3 +31,6 @@ Copy one `T(...)` block inside a grade file and edit it. Fields in order:
 
 ## Academic integrity
 The Coach shows hints only (goal, leading question, method, first step) and never a final answer. Practice problems in the Project Hub are different from graded tasks.
+
+## Timed assignment (Grade 6)
+`data/assign6.js` holds the questions and the answer key. Edit it to change questions, marks or the time (`min`). Students get a countdown, autosave, auto-submit, and see only their score. The answer key is inside the site files, so a determined student could read it in the page source. Use it for low-stakes work, or keep graded exams on paper. Each name gets one attempt per device. A teacher can retest with a private browser window.
