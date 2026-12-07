@@ -34,3 +34,6 @@ The Coach shows hints only (goal, leading question, method, first step) and neve
 
 ## Timed assignment (Grade 6)
 `data/assign6.js` holds the questions and the answer key. Edit it to change questions, marks or the time (`min`). Students get a countdown, autosave, auto-submit, and see only their score. The answer key is inside the site files, so a determined student could read it in the page source. Use it for low-stakes work, or keep graded exams on paper. Each name gets one attempt per device. A teacher can retest with a private browser window.
+
+## Student logins
+Students log in with Student ID + a 6-digit PIN they set themselves. The class list is kept in a private Google Sheet, not in this repository. See `ADMIN-SETUP.md`.

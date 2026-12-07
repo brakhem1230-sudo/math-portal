@@ -1,7 +1,7 @@
 /* Timed assignment runner: autosaves answers, countdown, auto-submit, shows score only (never answers). */
 MODS.assign={name:'Assignment',em:'📋',color:'#c9f0ff',desc:'Timed assignment. Answers only.',
 run:function(r,G){
-var A=ASSIGN[G],NAME=store.get('mp_name')||'',K='mp_as_'+A.id+'_'+NAME.toLowerCase().replace(/[^a-z0-9]/g,''),items=[],pn=A.pn,iv;
+var A=ASSIGN[G],NAME=store.get('mp_name')||'',K='mp_as_'+A.id+'_'+store.get('mp_id'),items=[],pn=A.pn,iv;
 A.sections.forEach(function(s){s.items.forEach(function(x){x.i=items.length;items.push(x)})});
 function J(k){try{return JSON.parse(store.get(K+k))}catch(e){return null}}
 var ans=J('_a')||{},start=+store.get(K+'_s')||0,res=J('_r'),MAX=A.min*60000;
