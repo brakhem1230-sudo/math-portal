@@ -75,3 +75,81 @@ g="10. Complete these calculations. (6 marks)";
 ASSIGN[6]={id:"g6t1",title:"End of Term 1 Numeracy Assignment",cls:"Class Six",min:90,pn:pn,
 sections:[{t:"Section A · Multiple choice",p:"Choose the one correct answer for each question.",num:1,items:A},{t:"Section B · Fill in",p:"Type the correct word, symbol or number.",num:1,items:B},{t:"Section C · Short answers",p:"Type the final answer only. There is no space for working.",items:C}]};
 })();
+
+/* Solutions and revision topics. Order matches the questions above. [topic, solution, optional display answer] */
+(function(){
+var D=ASSIGN[6];D.tries=3;
+D.top={pv:{n:"Place value"},rd:{n:"Rounding and estimation"},int:{n:"Integers (negative numbers)"},mul:{n:"Multiplication methods"},div:{n:"Division methods"},op:{n:"Choosing the right operation"},mm:{n:"Mental maths strategies",h:"g6-ops"},bo:{n:"Order of operations",h:"g6-ops"},fm:{n:"Factors, multiples and primes",h:"g6-fmp"},dec:{n:"Decimals and money"}};
+var A=[
+["pv","In 836,419 the 8 is hundred thousands, 3 is ten thousands and 6 is thousands. So 3 is in the ten thousands place."],
+["rd","Look at the hundreds digit. 3 is less than 5, so round down to 64,000."],
+["int","Start at −9 and go up 15. 9 gets you to 0, then 6 more makes 6°C."],
+["int","The more negative the number, the colder it is. −21 is the lowest, so Room B."],
+["mm","3.5 is 10 times smaller than 35 and 400 is 10 times bigger than 40, so the answer stays 1,400."],
+["mm","520 − 190 = 520 − 200 + 10 = 320 + 10 = 330."],
+["mm","90 × 8 = 720."],
+["mm","299 is 1 less than 300. Add 300, then subtract the extra 1."],
+["rd","5,914 is about 6,000 and 2,085 is about 2,000, so about 8,000. The exact total is 7,999."],
+["op","Tickets left means taking away the sold tickets from all the seats: subtraction (1,500 − 945)."],
+["mul","345 × 16 = 345 × 10 + 345 × 6 = 3,450 + 2,070 = 5,520."],
+["mul","1,450 × 28 = 1,450 × 20 + 1,450 × 8 = 29,000 + 11,600 = 40,600."],
+["div","160 ÷ 14 = 11 remainder 6, because 14 × 11 = 154 and 160 − 154 = 6."],
+["div","972 ÷ 9 = 108."],
+["div","2,232 ÷ 12 = 186, because 12 × 186 = 2,232."],
+["div","5,400 ÷ 40 = 540 ÷ 4 = 135."],
+["fm","27 = 3 × 9, 33 = 3 × 11 and 39 = 3 × 13. Only 37 has just two factors, 1 and 37."],
+["bo","Multiply first: 6 × 7 = 42. Then 18 + 42 − 4 = 56."],
+["rd","The ten thousands digit is 6 and the next digit is 8. 8 is 5 or more, so round up to 770,000."],
+["mm","Half of 480 is 240 and half of 240 is 120. Halving twice is dividing by 4."],
+["mm","0.07 is 10 times smaller than 0.7 and 80 is 10 times bigger than 8, so the answer stays 5.6."],
+["op","4,800 ÷ 12 gives the trays (400). Then 400 ÷ 10 gives the boxes (40). So divide, then divide."],
+["fm","Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. The biggest shared factor is 6."],
+["pv","In 80,000 the 8 is worth 80,000. In 800 the 8 is worth 800. 80,000 ÷ 800 = 100 times."],
+["int","The distance from +310 to −65 is 310 + 65 = 375 m."],
+["int","On a number line, −4 is to the right of −8 (warmer) and to the left of 1 (colder)."],
+["int","Start at −16 and go up 11. That lands on −5°C."],
+["mm","Subtracting 50 took away 2 too many, because the number is 48. Add 2 back: 44 + 2 = 46."],
+["fm","Factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24. 9 is not a factor, and the other sets leave factors out or list multiples."],
+["fm","If p × q = 42, then p and q both divide 42 exactly. That makes them factors of 42."]];
+var B=[
+["fm","A number with more than two factors is composite, like 12 or 21.","composite"],
+["rd","The ten thousands digit is 8, which is 5 or more, so round up to 700,000."],
+["pv","Each number is smaller than the one before: 842,190 > 824,910 > 819,420 > 809,999. That is descending order.","descending"],
+["pv","Compare from the left. 765,4__ and 765,3__: 4 is bigger than 3, so 765,432 > 765,342."],
+["fm","3 + 4 + 5 + 0 = 12 and 3 divides 12, so 3,450 is divisible by 3. (It is also divisible by 6, 10, 15 and more.)","3 (also 6, 10, 15 …)"],
+["pv","Eight million is 8,000,000, forty-two thousand is 42,000 and nine is 9. Together: 8,042,009."],
+["pv","In 6,428,915 the 6 is millions and the 4 is hundred thousands. So the 4 is worth 400,000.","400,000"],
+["pv","Multiplying by 1,000 moves each digit 3 places left: 859 × 1,000 = 859,000."],
+["int","22 − (−9) = 22 + 9 = 31°C."],
+["fm","Pairs that multiply to 28: 1 × 28, 2 × 14, 4 × 7. The factors are 1, 2, 4, 7, 14, 28."]];
+var C=[1,2,3,4,5,6].map(function(i){var p=[[8,30],[8,40],[60,30],[60,40],[12,30],[12,40]][i-1];return["mul",p[0]+" × "+p[1]/10+" = "+p[0]*p[1]/10+", then × 10 = "+p[0]*p[1]+"."]}).concat([
+["dec","Add the prices: 14.65 + 7.80 + 5.45 = 27.90. Change = 40 − 27.90 = $12.10.","$12.10"],
+["dec","Add the costs: 115.50 + 84.25 = 199.75. Left = 300 − 199.75 = $100.25.","$100.25"],
+["mm","98 × 6 = (100 − 2) × 6 = 600 − 12 = 588."],
+["mm","74 × 5 = (70 + 4) × 5 = 350 + 20 = 370."],
+["fm","48 = 6 × 8 = (2 × 3) × (2 × 2 × 2), so 2 × 2 × 2 × 2 × 3."],
+["fm","60 = 6 × 10 = (2 × 3) × (2 × 5), so 2 × 2 × 3 × 5."],
+["fm","81 = 9 × 9 = (3 × 3) × (3 × 3), so 3 × 3 × 3 × 3."],
+["fm","90 = 9 × 10 = (3 × 3) × (2 × 5), so 2 × 3 × 3 × 5."],
+["mul","3,421 × 4 = 12,000 + 1,600 + 80 + 4 = 13,684."],
+["mul","856 × 3 = 2,400 + 150 + 18 = 2,568."],
+["dec","14.32 × 2 = 28 + 0.6 + 0.04 = 28.64."],
+["fm","Multiples of 8: 8, 16, 24 … Multiples of 12: 12, 24 … The first shared multiple is 24."],
+["fm","Multiples of 5 reach 35 and multiples of 7 reach 35. The first shared multiple is 35."],
+["div","14 × 60 = 840 and 14 × 1 = 14. 840 + 14 = 854, so 854 ÷ 14 = 61."],
+["div","16 × 370 = 5,920 and 5,928 − 5,920 = 8. So 370 remainder 8, or 370.5.","370 r 8 (or 370.5)"],
+["mul","648 × 24 = 648 × 20 + 648 × 4 = 12,960 + 2,592 = 15,552."],
+["mul","1,357 × 36 = 1,357 × 30 + 1,357 × 6 = 40,710 + 8,142 = 48,852."],
+["bo","She added first: 5 + 7 = 12, then 9 × 12 = 108. Multiplication must come before addition."],
+["bo","He multiplied first: 9 × 5 = 45, then added 7 to get 52."],
+["bo","Multiply before you add, so 9 × 5 + 7 = 45 + 7 = 52. Kojo is right."],
+["mul","18 × 9 = 18 × 10 − 18 = 180 − 18 = 162."],
+["mul","46 × 11 = 460 + 46 = 506."],
+["int","−35 − 65 goes further below zero: −(35 + 65) = −100."],
+["int","52 − (−16) = 52 + 16 = 68."],
+["int","−140 + 90: start 140 below zero and go up 90. You are still 50 below zero: −50."],
+["int","−24 + 30 = 30 − 24 = 6."]]);
+var all=A.concat(B,C),k=0;
+D.sections.forEach(function(s){s.items.forEach(function(x){var e=all[k++];x.t=e[0];x.s=e[1];if(e[2])x.ds=e[2]})});
+if(k!==all.length)throw new Error("solutions count mismatch "+k+" vs "+all.length);
+})();
